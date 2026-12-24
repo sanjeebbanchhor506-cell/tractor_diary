@@ -22,13 +22,14 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.24.5'
           channel: 'stable'
           cache: true
 
-      - name: Create Android Platform Folder
+      - name: Create Android Platform
         run: flutter create --platforms=android --org com.tractordiary --project-name tractor_diary .
 
-      - name: Restore Our App Files
+      - name: Restore App Files
         run: git checkout -- lib pubspec.yaml README.md
 
       - name: Get Packages
