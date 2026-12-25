@@ -44,15 +44,6 @@ class _NoteScreenState extends State<NoteScreen> {
     });
   }
 
-  String _formatTime(int totalSeconds) {
-    final hrs = totalSeconds ~/ 3600;
-    final mins = (totalSeconds % 3600) ~/ 60;
-    final secs = totalSeconds % 60;
-    if (hrs > 0) return '${hrs}h ${mins}m';
-    if (mins > 0) return '${mins}m ${secs}s';
-    return '${secs}s';
-  }
-
   Future<Map<String, dynamic>> _buildCustomerSummary(
       Map<String, dynamic> customer) async {
     final cid = (customer['id'] as num).toInt();
@@ -107,7 +98,6 @@ class _NoteScreenState extends State<NoteScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                // Search + Filter
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(
@@ -176,8 +166,6 @@ class _NoteScreenState extends State<NoteScreen> {
                     ],
                   ),
                 ),
-
-                // Customer List
                 Expanded(
                   child: FutureBuilder<List<Map<String, dynamic>>>(
                     future: _buildFilteredList(),
@@ -277,10 +265,8 @@ class _NoteScreenState extends State<NoteScreen> {
       final cid = (c['id'] as num).toInt();
       final cname = (c['name'] as String).toLowerCase();
 
-      // Name search match
       bool nameMatch = query.isEmpty || cname.contains(query);
 
-      // Date search match (if query looks like date or matches any entry date)
       bool dateMatch = false;
       if (query.isNotEmpty && !nameMatch) {
         for (final e in _allEntries) {
@@ -296,7 +282,6 @@ class _NoteScreenState extends State<NoteScreen> {
 
       if (!nameMatch && !dateMatch) continue;
 
-      // Category filter check
       if (_selectedCategoryId != null) {
         final hasCat = _allEntries.any((e) =>
             (e['customer_id'] as num).toInt() == cid &&
@@ -306,10 +291,8 @@ class _NoteScreenState extends State<NoteScreen> {
 
       final summary = await _buildCustomerSummary(c);
 
-      // Pending filter
       if (_onlyPending && (summary['pending'] as double) <= 0) continue;
 
-      // If category filter is active, adjust totals to only that category
       if (_selectedCategoryId != null) {
         double catAmount = 0;
         int catSec = 0;
@@ -341,9 +324,6 @@ class _NoteScreenState extends State<NoteScreen> {
   }
 }
 
-// ==========================================================
-// CUSTOMER LEDGER SCREEN
-// ==========================================================
 class CustomerLedgerScreen extends StatefulWidget {
   final int customerId;
   final String customerName;
@@ -537,7 +517,6 @@ class _CustomerLedgerScreenState extends State<CustomerLedgerScreen> {
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
-                // Summary Card
                 Card(
                   color: const Color(0xFF2E7D32),
                   child: Padding(
@@ -615,7 +594,6 @@ class _CustomerLedgerScreenState extends State<CustomerLedgerScreen> {
                       ),
                     );
                   }),
-
                 if (_payments.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   const Text(

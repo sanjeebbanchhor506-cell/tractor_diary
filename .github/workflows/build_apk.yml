@@ -30,7 +30,7 @@ jobs:
         run: flutter create --platforms=android --org com.tractordiary --project-name tractor_diary .
 
       - name: Restore App Files
-        run: git checkout -- lib pubspec.yaml README.md
+        run: git checkout -- .
 
       - name: Get Packages
         run: flutter pub get

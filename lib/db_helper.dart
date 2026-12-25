@@ -69,7 +69,6 @@ class DbHelper {
       )
     ''');
 
-    // Default Categories
     final defaultCategories = [
       {'name': 'Harvesting', 'rate_per_hour': 1200.0, 'icon': '🌾'},
       {'name': 'Rooter', 'rate_per_hour': 800.0, 'icon': '🚜'},
@@ -82,8 +81,6 @@ class DbHelper {
       await db.insert('categories', cat);
     }
   }
-
-  // ---------------- CATEGORY METHODS ----------------
 
   Future<List<Map<String, dynamic>>> getCategories() async {
     final db = await database;
@@ -114,8 +111,6 @@ class DbHelper {
     return await db.delete('categories', where: 'id = ?', whereArgs: [id]);
   }
 
-  // ---------------- CUSTOMER METHODS ----------------
-
   Future<List<Map<String, dynamic>>> getCustomers() async {
     final db = await database;
     return await db.query('customers', orderBy: 'name ASC');
@@ -128,8 +123,6 @@ class DbHelper {
       'created_at': DateTime.now().toIso8601String(),
     });
   }
-
-  // ---------------- WORK ENTRY METHODS ----------------
 
   Future<int> addWorkEntry({
     required int customerId,
@@ -177,8 +170,6 @@ class DbHelper {
     final db = await database;
     return await db.delete('work_entries', where: 'id = ?', whereArgs: [id]);
   }
-
-  // ---------------- PAYMENT METHODS ----------------
 
   Future<int> addPayment({
     required int customerId,

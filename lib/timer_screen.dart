@@ -268,7 +268,6 @@ class _TimerScreenState extends State<TimerScreen> {
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [
-          // Rate Info
           Card(
             color: Colors.green.shade50,
             child: Padding(
@@ -290,8 +289,6 @@ class _TimerScreenState extends State<TimerScreen> {
             ),
           ),
           const SizedBox(height: 12),
-
-          // Customer Name
           TextField(
             controller: _nameController,
             enabled: !_isRunning && !_isPaused && !_isStopped,
@@ -301,8 +298,6 @@ class _TimerScreenState extends State<TimerScreen> {
               prefixIcon: Icon(Icons.person),
             ),
           ),
-
-          // Purane Customers chips
           if (_customers.isNotEmpty && !_isRunning && !_isPaused && !_isStopped)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -320,10 +315,7 @@ class _TimerScreenState extends State<TimerScreen> {
                 }).toList(),
               ),
             ),
-
           const SizedBox(height: 12),
-
-          // Date picker
           InkWell(
             onTap: (!_isRunning && !_isPaused && !_isStopped) ? _pickDate : null,
             child: InputDecorator(
@@ -335,10 +327,7 @@ class _TimerScreenState extends State<TimerScreen> {
               child: Text(_date, style: const TextStyle(fontSize: 16)),
             ),
           ),
-
           const SizedBox(height: 20),
-
-          // Timer Display
           Card(
             color: const Color(0xFF2E7D32),
             child: Padding(
@@ -377,10 +366,7 @@ class _TimerScreenState extends State<TimerScreen> {
               ),
             ),
           ),
-
           const SizedBox(height: 16),
-
-          // Control Buttons
           if (!_isRunning && !_isPaused && !_isStopped) ...[
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
@@ -405,7 +391,6 @@ class _TimerScreenState extends State<TimerScreen> {
               label: const Text('Manual Time Add karo'),
             ),
           ],
-
           if (_isRunning) ...[
             Row(
               children: [
@@ -437,7 +422,6 @@ class _TimerScreenState extends State<TimerScreen> {
               ],
             ),
           ],
-
           if (_isPaused) ...[
             Row(
               children: [
@@ -469,7 +453,6 @@ class _TimerScreenState extends State<TimerScreen> {
               ],
             ),
           ],
-
           if (_isStopped && !_isSaved) ...[
             const SizedBox(height: 8),
             TextField(
@@ -505,7 +488,6 @@ class _TimerScreenState extends State<TimerScreen> {
               ),
             ),
           ],
-
           if (_isSaved) ...[
             const SizedBox(height: 10),
             ElevatedButton.icon(

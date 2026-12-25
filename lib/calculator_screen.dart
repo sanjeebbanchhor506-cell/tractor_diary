@@ -8,11 +8,9 @@ class CalculatorScreen extends StatefulWidget {
 }
 
 class _CalculatorScreenState extends State<CalculatorScreen> {
-  // Normal Calculator
   String _display = '0';
   String _expression = '';
 
-  // Rate Quick Calc
   final TextEditingController _minutesController = TextEditingController();
   final TextEditingController _rateController = TextEditingController();
   double _quickResult = 0;
@@ -67,14 +65,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   double _evaluate(String expr) {
     try {
-      // Replace symbols
       String e = expr
           .replaceAll('×', '*')
           .replaceAll('÷', '/')
           .replaceAll('−', '-')
           .replaceAll(' ', '');
 
-      // Handle percentage like 10% -> 0.1
       e = e.replaceAllMapped(RegExp(r'(\d+(\.\d+)?)%'), (m) {
         final num = double.parse(m.group(1)!);
         return (num / 100).toString();
@@ -118,7 +114,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ---------- RATE QUICK CALC ----------
             Card(
               color: Colors.green.shade50,
               child: Padding(
@@ -207,10 +202,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 16),
-
-            // ---------- NORMAL CALCULATOR ----------
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -240,10 +232,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 ],
               ),
             ),
-
             const SizedBox(height: 12),
-
-            // Buttons Grid
             GridView.count(
               crossAxisCount: 4,
               shrinkWrap: true,
@@ -256,22 +245,18 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 _calcBtn('⌫', color: Colors.orange.shade400, textColor: Colors.white),
                 _calcBtn('%', color: Colors.grey.shade300),
                 _calcBtn('÷', color: Colors.green.shade600, textColor: Colors.white),
-
                 _calcBtn('7'),
                 _calcBtn('8'),
                 _calcBtn('9'),
                 _calcBtn('×', color: Colors.green.shade600, textColor: Colors.white),
-
                 _calcBtn('4'),
                 _calcBtn('5'),
                 _calcBtn('6'),
                 _calcBtn('−', color: Colors.green.shade600, textColor: Colors.white),
-
                 _calcBtn('1'),
                 _calcBtn('2'),
                 _calcBtn('3'),
                 _calcBtn('+', color: Colors.green.shade600, textColor: Colors.white),
-
                 _calcBtn('0'),
                 _calcBtn('.'),
                 _calcBtn('=', color: const Color(0xFF2E7D32), textColor: Colors.white),
@@ -311,9 +296,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 }
 
-// ==========================================================
-// SIMPLE EXPRESSION PARSER (BODMAS supported)
-// ==========================================================
 class _Parser {
   final String input;
   int pos = 0;

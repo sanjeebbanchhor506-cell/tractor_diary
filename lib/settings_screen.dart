@@ -174,7 +174,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: 12),
-
                 ..._categories.map((cat) {
                   final id = (cat['id'] as num).toInt();
                   final name = cat['name'] as String;
@@ -219,9 +218,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   );
                 }),
-
                 const SizedBox(height: 10),
-
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF2E7D32),
@@ -235,9 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
-
                 const SizedBox(height: 24),
-
                 Card(
                   color: Colors.amber.shade50,
                   child: const Padding(

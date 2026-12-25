@@ -95,7 +95,6 @@ class _HomeScreenState extends State<HomeScreen> {
             : ListView(
                 padding: const EdgeInsets.all(12),
                 children: [
-                  // Aaj ka Hisab Strip
                   Card(
                     color: const Color(0xFF2E7D32),
                     child: Padding(
